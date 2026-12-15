@@ -1,6 +1,6 @@
 <?php
 
-namespace julio101290\boilerplatesuppliers\Commands;
+namespace julio101290\boilerplatepurchases\Commands;
 
 use CodeIgniter\CLI\BaseCommand;
 use CodeIgniter\CLI\CLI;
@@ -8,9 +8,9 @@ use Config\Autoload;
 use Config\Database;
 
 /**
- * Class InstallCommandSuppliers.
+ * Class InstallCommandPurchases.
  */
-class InstallCommandSuppliers extends BaseCommand
+class InstallCommandPurchases extends BaseCommand
 {
     /**
      * The group the command is lumped under
@@ -18,28 +18,28 @@ class InstallCommandSuppliers extends BaseCommand
      *
      * @var string
      */
-    protected $group = 'boilerplatesuppliers';
+    protected $group = 'boilerplatepurchases';
 
     /**
      * The command's name.
      *
      * @var string
      */
-    protected $name = 'boilerplatesuppliers:installsuppliers';
+    protected $name = 'boilerplatepurchases:installpurchases';
 
     /**
      * The command's short description.
      *
      * @var string
      */
-    protected $description = 'Db install for basic boilerplate suppliers data.';
+    protected $description = 'Db install for basic boilerplate purchases data (requisitions, quotations, purchase orders & relationship map).';
 
     /**
      * The command's usage.
      *
      * @var string
      */
-    protected $usage = 'boilerplatesuppliers:installsuppliers';
+    protected $usage = 'boilerplatepurchases:installpurchases';
 
     /**
      * The command's arguments.
@@ -78,7 +78,9 @@ class InstallCommandSuppliers extends BaseCommand
             $this->call('migrate');
 
             $seeder = Database::seeder();
-            $seeder->call('julio101290\boilerplatesuppliers\Database\Seeds\BoilerplateSuppliers');
+            $seeder->call('julio101290\boilerplatepurchases\Database\Seeds\BoilerplatePurchases');
+
+            CLI::write('  BoilerplatePurchases instalado correctamente (tablas, permisos y menús).', 'green');
         } catch (\Throwable $e) {
             $this->showError($e);
         }
@@ -116,7 +118,7 @@ class InstallCommandSuppliers extends BaseCommand
 
             // Garantiza que la migración copiada a app/ tenga el namespace App\Database\Migrations
             $content = str_replace(
-                'namespace julio101290\boilerplatesuppliers\Database\Migrations',
+                'namespace julio101290\boilerplatepurchases\Database\Migrations',
                 'namespace ' . APP_NAMESPACE . '\Database\Migrations',
                 $content
             );
